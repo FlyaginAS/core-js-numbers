@@ -311,7 +311,7 @@ function getSumOfDigits(num) {
   for (let i = 0; i < chars.length; i += 1) {
     sum += +chars[i];
   }
-  console.log(sum);
+
   return sum;
 }
 
@@ -326,8 +326,18 @@ function getSumOfDigits(num) {
  *   16  => true
  *   15  => false
  */
-function isPowerOfTwo(/* num */) {
-  throw new Error('Not implemented');
+function isPowerOfTwo(num) {
+  let isPower = true;
+  let current = num;
+
+  while (current !== 1) {
+    if (current % 2 !== 0) {
+      isPower = false;
+      break;
+    }
+    current /= 2;
+  }
+  return isPower;
 }
 
 /**
@@ -340,8 +350,8 @@ function isPowerOfTwo(/* num */) {
  *   0 => 0
  *   Math.PI / 2 => 1
  */
-function getSine(/* num */) {
-  throw new Error('Not implemented');
+function getSine(num) {
+  return Math.sin(num);
 }
 
 /**
@@ -355,8 +365,8 @@ function getSine(/* num */) {
  * 255, 16 => 'ff'
  * 2, 2    => '10'
  */
-function numberToStringInBase(/* number, base */) {
-  throw new Error('Not implemented');
+function numberToStringInBase(number, base) {
+  return number.toString(base);
 }
 
 /**
@@ -367,10 +377,24 @@ function numberToStringInBase(/* number, base */) {
  * @return {string}
  *
  * @example:
- * 12345, 2    => '1.23e+4'
+ * 12345, 2    => '1.23e+4'`
  */
-function toExponential(/* number, fractionDigits */) {
-  throw new Error('Not implemented');
+function toExponential(number, fractionDigits) {
+  let power = number.toString().length - 1;
+  let isLessZero = false;
+
+  if (number < 0) {
+    power = number.toString().length - 2;
+    isLessZero = true;
+  }
+
+  const n = Math.abs(number) / 10 ** power;
+
+  const rounded = Math.round(n * 10 ** fractionDigits) / 10 ** fractionDigits;
+
+  const num = isLessZero ? -rounded * 10 ** power : rounded * 10 ** power;
+
+  return num.toExponential(fractionDigits);
 }
 
 /**
