@@ -250,8 +250,8 @@ function toNumber(value, def) {
  *   -2 => -8
  *   0  => 0
  */
-function getCube(/* num */) {
-  throw new Error('Not implemented');
+function getCube(num) {
+  return num ** 3;
 }
 
 /**
@@ -267,8 +267,13 @@ function getCube(/* num */) {
  *   3  => 2
  *   10 => 55
  */
-function getFibonacciNumber(/* index */) {
-  throw new Error('Not implemented');
+function getFibonacciNumber(index) {
+  const arr = [0, 1];
+
+  while (arr.length - 1 < index) {
+    arr.push(arr.at(-1) + arr.at(-2));
+  }
+  return arr[index];
 }
 
 /**
@@ -282,8 +287,11 @@ function getFibonacciNumber(/* index */) {
  *   10 => 55 // (1+2+3+...+10)
  *   1  => 1
  */
-function getSumToN(/* n */) {
-  throw new Error('Not implemented');
+function getSumToN(n) {
+  if (n === 1) {
+    return 1;
+  }
+  return n + getSumToN(n - 1);
 }
 
 /**
@@ -297,8 +305,14 @@ function getSumToN(/* n */) {
  *   202 => 4  // (2+0+2)
  *   5   => 5  // 5
  */
-function getSumOfDigits(/* num */) {
-  throw new Error('Not implemented');
+function getSumOfDigits(num) {
+  const chars = num.toString().split('');
+  let sum = 0;
+  for (let i = 0; i < chars.length; i += 1) {
+    sum += +chars[i];
+  }
+  console.log(sum);
+  return sum;
 }
 
 /**
